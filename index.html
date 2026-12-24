@@ -42,6 +42,7 @@ button:focus-visible{outline:3px solid #ffc861;outline-offset:3px}
 #final p{max-width:32ch}
 #final ul{list-style:none;padding:0;width:min(84vw,340px)}
 #final li{display:flex;justify-content:space-between;padding:12px 2px;border-bottom:1px solid rgba(255,246,230,.25);font-weight:700}
+@media (max-height:700px){header{top:calc(env(safe-area-inset-top) + 14px)}h1{font-size:clamp(24px,7.6vw,34px)}#hint{bottom:calc(env(safe-area-inset-bottom) + 14px);font-size:17px}.sheet{gap:16px;padding:16px}}
 </style>
 </head>
 <body>
@@ -162,7 +163,7 @@ const gifts=GIFTS.map((G,i)=>{const s=1.12,h=[.95,1.1,.85][i],g=new T.Group(),li
  const beam=new T.Sprite(new T.SpriteMaterial({map:glow,color:0xffcf7a,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending}));beam.scale.setScalar(3);beam.position.y=h+.3;g.add(beam);
  g.position.set([-1.42,0,1.42][i],0,[2.5,3.15,2.5][i]);g.rotation.y=[.3,-.12,-.35][i];S.add(g);return{g,lid,hit,beam,h,t:-1}});
 // cadrage : tout tient à l'écran en portrait comme en paysage
-let dist=12;function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;const k=Math.tan(cam.fov*Math.PI/360);dist=Math.max(2.35/(k*cam.aspect)+3,4.5/k+.5);cam.updateProjectionMatrix()}addEventListener('resize',size);size();
+let dist=12;function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;const k=Math.tan(cam.fov*Math.PI/360);dist=Math.max(2.35/(k*cam.aspect)+3,(h<=700?5.1:4.7)/k+1.2);cam.updateProjectionMatrix()}addEventListener('resize',size);size();
 let yaw=0,yawT=0,drag=null,target=0,level=0;
 canvas.addEventListener('pointerdown',e=>{wake();drag={x:e.clientX,y:e.clientY,yaw:yawT,moved:false}});
 addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.hypot(dx,e.clientY-drag.y)>9)drag.moved=true;if(drag.moved)yawT=Math.max(-.7,Math.min(.7,drag.yaw-dx*.005))});
