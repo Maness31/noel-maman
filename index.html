@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#10243a">
-<title>Joyeux Noël Maman</title>
-<meta property="og:title" content="Joyeux Noël Maman 🎄">
+<title>Joyeux Noël</title>
+<meta property="og:title" content="Joyeux Noël 🎄">
 <meta property="og:description" content="Il y a 3 cadeaux pour toi sous le sapin.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,7 +39,7 @@ button:focus-visible{outline:3px solid #ffc861;outline-offset:3px}
 #foil{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .5s}
 #foil.gone{opacity:0;pointer-events:none}
 #next{transition:opacity .4s}#next.wait{opacity:0;pointer-events:none;visibility:hidden}
-#final p{max-width:32ch}
+#final h2{font-size:clamp(38px,11vw,60px)}
 #final ul{list-style:none;padding:0;width:min(84vw,340px)}
 #final li{display:flex;justify-content:space-between;padding:12px 2px;border-bottom:1px solid rgba(255,246,230,.25);font-weight:700}
 @media (max-height:700px){header{top:calc(env(safe-area-inset-top) + 14px)}h1{font-size:clamp(24px,7.6vw,34px)}#hint{bottom:calc(env(safe-area-inset-bottom) + 14px);font-size:17px}.sheet{gap:16px;padding:16px}}
@@ -47,7 +47,7 @@ button:focus-visible{outline:3px solid #ffc861;outline-offset:3px}
 </head>
 <body>
 <canvas id="scene" aria-label="Un sapin de Noël avec trois cadeaux"></canvas>
-<header id="top"><h1>Joyeux Noël Maman</h1></header>
+<header id="top"><h1>Joyeux Noël</h1></header>
 <div id="hint" aria-live="polite">Touche un cadeau pour l’ouvrir</div>
 <div id="fallback"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="say">
@@ -56,10 +56,8 @@ button:focus-visible{outline:3px solid #ffc861;outline-offset:3px}
   <button id="next" class="wait">Retour au sapin</button>
 </div>
 <div class="sheet" id="final" role="dialog" aria-modal="true" aria-labelledby="fin">
-  <h2 id="fin">Joyeux Noël Maman, je t’aime ❤️</h2>
+  <h2 id="fin">Joyeux Noël</h2>
   <ul></ul>
-  <p>Fais-toi plaisir, tu le mérites. Je t’envoie les 3 cartes juste après.</p>
-  <p><b>Noah</b></p>
   <button id="again">Revoir le sapin</button>
 </div>
 <canvas id="fx"></canvas>
@@ -125,7 +123,8 @@ const S=new T.Scene();S.background=new T.Color(0x10243a);S.fog=new T.Fog(0x10243
 const cam=new T.PerspectiveCamera(42,1,.1,80);
 S.add(new T.HemisphereLight(0x9cc4ee,0x4a3a3a,1.5));
 const key=new T.DirectionalLight(0xffe2b8,2.6);key.position.set(-4,9,8);key.castShadow=true;key.shadow.mapSize.set(1024,1024);Object.assign(key.shadow.camera,{left:-6,right:6,top:8,bottom:-4});key.shadow.bias=-.001;key.shadow.normalBias=.03;S.add(key);
-const warm=new T.PointLight(0xffb458,8,14);warm.position.set(0,1.6,3);S.add(warm);
+const warm=new T.PointLight(0xffb458,8,14);warm.position.set(0,2.9,4.9);S.add(warm);
+{const e=new T.Scene();e.background=new T.Color(0x33465f);const pl=(c,k,x,y,z,w,h)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(k),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);e.add(m)};pl(0xffe6c0,9,-4,4,4,3,3);pl(0xbfd8ff,4,5,2,3,2,5);pl(0xffffff,3,0,6,0,5,5);const pm=new T.PMREMGenerator(R);S.environment=pm.fromScene(e,.03).texture;S.environmentIntensity=.55;pm.dispose()}
 const mat=(c,r=.6,m=0)=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m});
 // sol enneigé
 const gg=new T.PlaneGeometry(70,70,70,70);gg.rotateX(-Math.PI/2);{const p=gg.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),d=Math.hypot(x,z);p.setY(i,Math.max(0,d-5)*.07*(1+Math.sin(x*.5)*Math.cos(z*.4)))}gg.computeVertexNormals()}
@@ -153,15 +152,41 @@ const halo=new T.Sprite(new T.SpriteMaterial({map:glow,color:0xffc25a,transparen
 // neige
 const SN=700,sp=new Float32Array(SN*3),sv=[];for(let i=0;i<SN;i++){sp.set([rnd(-9,9),rnd(0,12),rnd(-9,9)],i*3);sv.push(rnd(.5,1.3))}const sg=new T.BufferGeometry();sg.setAttribute('position',new T.BufferAttribute(sp,3));S.add(new T.Points(sg,new T.PointsMaterial({size:.13,map:glow,transparent:true,depthWrite:false,opacity:.95})));
 // cadeaux
-const gifts=GIFTS.map((G,i)=>{const s=1.12,h=[.95,1.1,.85][i],g=new T.Group(),lid=new T.Group(),bm=mat(G.box,.55),rm=mat(G.ribbon,.32,.15);
+// papiers cadeau dessinés : étoiles dorées, rayures, flocons
+const paper=(bg,draw)=>{const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,512,512);draw(x);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;t.wrapS=t.wrapT=T.RepeatWrapping;return t};
+const grid=(x,n,f)=>{const st=512/n;for(let i=0;i<=n;i++)for(let j=0;j<=n;j++){x.save();x.translate(i*st+(j%2?st/2:0),j*st);f(x,(i+j)%2);x.restore()}};
+const papers=[
+ ()=>paper('#a5161f',x=>{x.fillStyle='#f2c669';grid(x,6,(x,k)=>{if(k){x.beginPath();x.arc(0,0,5,0,7);x.fill();return}x.rotate(.25);x.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,r=i%2?8:20;x.lineTo(Math.cos(a)*r,Math.sin(a)*r)}x.fill()})}),
+ ()=>paper('#fbf1df',x=>{x.lineWidth=26;x.strokeStyle='#c4232b';for(let i=-512;i<1024;i+=128){x.beginPath();x.moveTo(i,520);x.lineTo(i+528,-8);x.stroke()}x.lineWidth=5;x.strokeStyle='#d9a441';for(let i=-448;i<1088;i+=128){x.beginPath();x.moveTo(i,520);x.lineTo(i+528,-8);x.stroke()}}),
+ ()=>paper('#12513f',x=>{x.strokeStyle='#f6dcd0';x.lineCap='round';grid(x,4,(x,k)=>{const r=k?17:34;x.lineWidth=k?3:4.5;for(let i=0;i<6;i++){x.rotate(Math.PI/3);x.beginPath();x.moveTo(0,0);x.lineTo(0,-r);x.moveTo(-r*.28,-r*.86);x.lineTo(0,-r*.58);x.lineTo(r*.28,-r*.86);x.stroke()}})})];
+// boîte aux arêtes arrondies
+const rbox=(w,h,d,r=.045)=>{const g=new T.BoxGeometry(w,h,d,18,14,18),p=g.attributes.position,n=g.attributes.normal,v=new T.Vector3(),q=new T.Vector3();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);q.set(T.MathUtils.clamp(v.x,-w/2+r,w/2-r),T.MathUtils.clamp(v.y,-h/2+r,h/2-r),T.MathUtils.clamp(v.z,-d/2+r,d/2-r));v.sub(q).normalize();n.setXYZ(i,v.x,v.y,v.z);q.addScaledVector(v,r);p.setXYZ(i,q.x,q.y,q.z)}return g};
+// ruban souple : une bande qui suit une courbe
+const strip=(pts,side,wf)=>{const c=new T.CatmullRomCurve3(pts.map(a=>new T.Vector3(...a))),n=36,v=[],id=[],q=new T.Vector3(),d=new T.Vector3(...side).normalize();for(let i=0;i<=n;i++){const t=i/n,w=wf(t)/2;c.getPoint(t,q);v.push(q.x-d.x*w,q.y-d.y*w,q.z-d.z*w,q.x+d.x*w,q.y+d.y*w,q.z+d.z*w);if(i<n){const k=i*2;id.push(k,k+1,k+2,k+1,k+3,k+2)}}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setIndex(id);g.computeVertexNormals();return g};
+const loopG=strip([[0,0,0],[.17,.17,0],[.38,.31,0],[.54,.22,0],[.42,.05,0],[.18,.01,0],[0,0,0]],[0,0,1],t=>.08+.17*Math.sin(Math.PI*t));
+const tailG=k=>strip([[0,.02,0],[k*.12,.05,.22],[k*.2,.035,.46],[k*.26,-.03,.63],[k*.3,-.26,.67],[k*.27,-.5,.7]],[1,0,-k*.25],t=>.09+.09*Math.min(1,t*3));
+const gifts=GIFTS.map((G,i)=>{const round=i===2,s=round?1.16:1.12,h=[.92,1.14,.86][i],g=new T.Group(),lid=new T.Group();
+ const tex=papers[i](),bm=new T.MeshStandardMaterial({map:tex,roughness:.5,metalness:.05}),lm=new T.MeshStandardMaterial({map:tex,roughness:.42,metalness:.05});
+ const wrap=round?tex.clone():null;if(wrap){wrap.repeat.set(3,.75);wrap.needsUpdate=true}const wm=round?new T.MeshStandardMaterial({map:wrap,roughness:.5}):null;
+ const lw=round?tex.clone():null;if(lw){lw.repeat.set(3,.2);lw.needsUpdate=true}const lwm=round?new T.MeshStandardMaterial({map:lw,roughness:.42}):null;
+ const rm=new T.MeshStandardMaterial({color:G.ribbon,roughness:.27,metalness:.28,side:T.DoubleSide}),gold=mat(0xe6b04c,.25,.75);
  const add=(p,geo,m,x,y,z)=>{const q=new T.Mesh(geo,m);q.position.set(x,y,z);q.castShadow=q.receiveShadow=true;p.add(q);return q};
- add(g,new T.BoxGeometry(s,h,s),bm,0,h/2,0);add(g,new T.BoxGeometry(.2,h,s+.03),rm,0,h/2,0);add(g,new T.BoxGeometry(s+.03,h,.2),rm,0,h/2,0);
- const inside=add(g,new T.PlaneGeometry(s*.9,s*.9),new T.MeshBasicMaterial({color:0xffd98c}),0,h+.006,0);inside.rotation.x=-Math.PI/2;inside.castShadow=false;
- lid.position.y=h;g.add(lid);add(lid,new T.BoxGeometry(s+.1,.2,s+.1),bm,0,.1,0);add(lid,new T.BoxGeometry(.2,.21,s+.13),rm,0,.105,0);add(lid,new T.BoxGeometry(s+.13,.21,.2),rm,0,.105,0);
- for(const k of[-1,1]){const l=add(lid,new T.TorusGeometry(.17,.055,10,22),rm,k*.19,.33,0);l.rotation.z=k*.5;l.scale.set(1.25,.8,1.5)}add(lid,new T.SphereGeometry(.09,12,10),rm,0,.27,0);
+ const box=(p,w,hh,y,ms)=>round?add(p,new T.CylinderGeometry(w/2,w/2,hh,56),ms,0,y,0):add(p,rbox(w,hh,w),ms[1],0,y,0);
+ box(g,s,h,h/2,[wm,bm,bm]);add(g,new T.BoxGeometry(.21,h-.02,s+.025),rm,0,h/2,0);add(g,new T.BoxGeometry(s+.025,h-.02,.21),rm,0,h/2,0);
+ // intérieur : lumière et papier de soie, visibles une fois ouvert
+ const inside=new T.Group();inside.position.y=h;inside.visible=false;g.add(inside);const pl=add(inside,round?new T.CircleGeometry(s*.46,40):new T.PlaneGeometry(s*.9,s*.9),new T.MeshBasicMaterial({color:0xffd98c}),0,.006,0);pl.rotation.x=-Math.PI/2;pl.castShadow=false;
+ const silk=new T.MeshStandardMaterial({color:0xfff3df,roughness:.9,side:T.DoubleSide,flatShading:true,emissive:0xffc56a,emissiveIntensity:.25});for(let k=0;k<14;k++){const a=k/14*6.283,q=add(inside,new T.ConeGeometry(.15,rnd(.26,.42),3,1,true),silk,Math.cos(a)*s*.35,.1,Math.sin(a)*s*.35);q.rotation.set(Math.sin(a)*.5,rnd(0,6),-Math.cos(a)*.5)}
+ lid.position.y=h;g.add(lid);const L2=s+.1;box(lid,L2,.24,.1,[lwm,lm,lm]);
+ add(lid,new T.BoxGeometry(.21,.25,L2+.025),rm,0,.104,0);add(lid,new T.BoxGeometry(L2+.025,.25,.21),rm,0,.104,0);
+ // nœud en satin
+ const bow=new T.Group();bow.position.y=.235;bow.rotation.y=.15;lid.add(bow);
+ [[0,1.02],[Math.PI,1.02],[.95,.84],[-.95,.84],[Math.PI-.95,.84],[Math.PI+.95,.84]].forEach(([a,k])=>{const l=add(bow,loopG,rm,0,0,0);l.rotation.y=a;l.scale.setScalar(k)});
+ [[.4,.62],[Math.PI+.4,.62]].forEach(([a,k])=>{const l=add(bow,loopG,rm,0,.09,0);l.rotation.set(0,a,0);l.scale.set(k*.8,k*1.25,k)});
+ for(const k of[-1,1])add(bow,tailG(k),rm,0,0,0);
+ const knot=add(bow,new T.SphereGeometry(.1,20,14),gold,0,.09,0);knot.scale.set(1,.85,1);
  const hit=new T.Mesh(new T.BoxGeometry(1.36,h+.8,1.4),new T.MeshBasicMaterial({visible:false}));hit.position.y=h/2+.2;hit.userData.i=i;g.add(hit);
  const beam=new T.Sprite(new T.SpriteMaterial({map:glow,color:0xffcf7a,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending}));beam.scale.setScalar(3);beam.position.y=h+.3;g.add(beam);
- g.position.set([-1.42,0,1.42][i],0,[2.5,3.15,2.5][i]);g.rotation.y=[.3,-.12,-.35][i];S.add(g);return{g,lid,hit,beam,h,t:-1}});
+ g.position.set([-1.5,0,1.46][i],0,[2.5,3.15,2.5][i]);g.rotation.y=[.42,-.3,-.35][i];S.add(g);return{g,lid,hit,beam,inside,h,t:-1}});
 // cadrage : tout tient à l'écran en portrait comme en paysage
 let dist=12;function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;const k=Math.tan(cam.fov*Math.PI/360);dist=Math.max(2.35/(k*cam.aspect)+3,(h<=700?5.1:4.7)/k+1.2);cam.updateProjectionMatrix()}addEventListener('resize',size);size();
 let yaw=0,yawT=0,drag=null,target=0,level=0;
@@ -176,10 +201,10 @@ const col=new T.Color(),pal=[0xffc05a,0xff6a4a,0xffe3a8,0xff8fb0].map(c=>new T.C
 R.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
  level+=Math.max(-dt,Math.min(dt*.75,target-level));
  for(let i=0;i<L;i++){const on=Math.max(0,Math.min(1,(level/3-i/L)*14)),tw=calm?.85:.72+.28*Math.sin(t*2.4+i*1.7);col.copy(pal[i%4]).multiplyScalar((.22+on*1.5)*tw);lc[i*3]=col.r;lc[i*3+1]=col.g;lc[i*3+2]=col.b}lg.attributes.color.needsUpdate=true;
- warm.intensity=8+level*9;const full=Math.max(0,level-2);sm.emissiveIntensity=.25+full*1.6;halo.material.opacity=.12+full*.75;
+ warm.intensity=8+level*3;const full=Math.max(0,level-2);sm.emissiveIntensity=.25+full*1.6;halo.material.opacity=.12+full*.75;
  if(!calm){star.rotation.y=Math.sin(t*.7)*.5;for(let i=0;i<SN;i++){sp[i*3+1]-=sv[i]*dt;sp[i*3]+=Math.sin(t*.8+i)*dt*.22;if(sp[i*3+1]<0)sp[i*3+1]=12}sg.attributes.position.needsUpdate=true}
- gifts.forEach((x,i)=>{if(x.t<0){const b=calm?0:Math.max(0,Math.sin(t*2.2-i*1.1));x.g.position.y=b*b*b*.16;x.lid.rotation.z=0}else{x.t+=dt;x.g.position.y=0;const shake=x.t<.4?Math.sin(x.t*60)*.05:0,k=Math.max(0,Math.min(1,(x.t-.35)/.8)),e=1-(1-k)**3;x.g.rotation.z=shake;
-  x.lid.position.set(0,x.h+Math.sin(k*Math.PI)*1.3-e*(x.h-.1),e*-1.0*1);x.lid.position.x=e*[-.1,0,.1][i];x.lid.rotation.x=-e*1.15;x.beam.material.opacity=k*(.55+.12*Math.sin(t*2))}});
+ gifts.forEach((x,i)=>{if(x.t<0){const b=calm?0:Math.max(0,Math.sin(t*2.2-i*1.1));x.g.position.y=b*b*b*.16;x.lid.rotation.z=0}else{x.t+=dt;x.inside.visible=x.t>.35;x.g.position.y=0;const shake=x.t<.4?Math.sin(x.t*60)*.05:0,k=Math.max(0,Math.min(1,(x.t-.35)/.8)),e=1-(1-k)**3;x.g.rotation.z=shake;
+  x.lid.position.set(0,x.h+Math.sin(k*Math.PI)*1.3-e*(x.h-.1),e*-1.0*1);x.lid.position.x=e*[-.1,0,.1][i];x.lid.rotation.x=-e*1.15;x.beam.material.opacity=k*(.2+.05*Math.sin(t*2))}});
  yaw+=(yawT+(calm?0:Math.sin(t*.25)*.1)-yaw)*.06;look.set(0,3.05,0);cam.position.set(Math.sin(yaw)*dist,4.3,Math.cos(yaw)*dist);cam.lookAt(look);R.render(S,cam)});
 }catch(err){console.error(err);stage=null;$('#fallback').style.display='flex';GIFTS.forEach((_,i)=>{const b=document.createElement('button');b.textContent='🎁 '+(i+1);b.onclick=()=>{wake();showCard(i)};$('#fallback').append(b)})}
 </script>
